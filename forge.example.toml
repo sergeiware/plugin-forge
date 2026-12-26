@@ -1,0 +1,20 @@
+[forge]
+schema_version = 1
+source_root = "."
+
+[surfaces.claude-code]
+enabled = true
+
+[bundles.research-tools]
+description = "Research helpers: a note-taking skill and a search server"
+version = "0.1.0"
+license = "Apache-2.0"
+author = "Your name"
+skills = ["skills/research-notes"]
+agents = []
+mcp_servers = ["servers/search"]
+hooks = []
+surfaces = ["claude-code"]
+
+[bundles.research-tools.overlay.claude-code]
+keywords = ["research"]

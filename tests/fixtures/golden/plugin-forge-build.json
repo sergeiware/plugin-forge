@@ -1,0 +1,18 @@
+{
+  "generator": "plugin-forge",
+  "schema_version": 1,
+  "targets": {
+    "claude-code/research-tools": {
+      "files": {
+        "claude-code/research-tools/.claude-plugin/plugin.json": "565cd402610776c4fdd5961b78a74906292f42834dca5ff36c8cf6cb41ac5845",
+        "claude-code/research-tools/.mcp.json": "1f85204942eb1a01e6903d1b5ff2938e5d59f68d156604f4395057b06187bc32",
+        "claude-code/research-tools/README.md": "c736771be7977ad16a1a4dcbf2e02af8de8edb950f890cfe477b668a1cd79f5e",
+        "claude-code/research-tools/agents/reviewer.md": "3cf91ee244ba746bc1ac9abce8ec36e9c1ecdb331a58d497c686b5c2a384e98e",
+        "claude-code/research-tools/servers/echo/echo_server.py": "21bfc53f9f174e4d3f1ecc2c40cbb60d09b1d8395c8af21cd72cdd3b1962e3bf",
+        "claude-code/research-tools/skills/research-notes/SKILL.md": "5e807c7484d55b72d92940a126dffdb412d21e506f5548640bb70805549913d9",
+        "claude-code/research-tools/skills/research-notes/template.md": "208034436cb1cc1df4f5982a7ffa5756086265759130cf772c60216ad0a6d40b",
+        "claude-code/research-tools/skills/summarize/SKILL.md": "93bc4baf2689073fe49a37e333704759f1087987c79e143875668396995e7123"
+      }
+    }
+  }
+}

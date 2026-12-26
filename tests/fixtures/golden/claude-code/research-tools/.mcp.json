@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "echo": {
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/servers/echo/echo_server.py"
+      ],
+      "command": "python3"
+    }
+  }
+}

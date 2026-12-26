@@ -1,0 +1,8 @@
+[server]
+id = "echo"
+description = "Returns the text it is given, for checking that a client reaches the server"
+
+[server.local]
+command = "python3"
+args = ["{server_dir}/echo_server.py"]
+transport = "stdio"

@@ -1,0 +1,13 @@
+{
+  "author": {
+    "name": "plugin-forge example"
+  },
+  "description": "Research helpers for an example project: a note-taking skill, a summary skill, a reviewer agent and an echo tool server.",
+  "keywords": [
+    "research",
+    "example"
+  ],
+  "license": "Apache-2.0",
+  "name": "research-tools",
+  "version": "0.1.0"
+}

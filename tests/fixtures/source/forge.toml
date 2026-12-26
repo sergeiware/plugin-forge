@@ -1,0 +1,21 @@
+[forge]
+schema_version = 1
+source_root = "."
+
+[surfaces.claude-code]
+
+[surfaces.codex]
+enabled = false
+
+[bundles.research-tools]
+description = "Research helpers for an example project: a note-taking skill, a summary skill, a reviewer agent and an echo tool server."
+version = "0.1.0"
+license = "Apache-2.0"
+author = "plugin-forge example"
+skills = ["skills/research-notes", "skills/summarize"]
+agents = ["agents/reviewer.md"]
+mcp_servers = ["servers/echo"]
+surfaces = ["claude-code", "codex"]
+
+[bundles.research-tools.overlay.claude-code]
+keywords = ["research", "example"]
