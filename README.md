@@ -15,13 +15,7 @@ It needs Python 3.11 or later, and no other package.
 
 ## Install
 
-Install it from PyPI with uv:
-
-```sh
-uv tool install plugin-forge
-```
-
-Or install directly from Git:
+Install it from Git with uv:
 
 ```sh
 uv tool install git+https://github.com/sergeiware/plugin-forge
