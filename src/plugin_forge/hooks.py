@@ -15,7 +15,6 @@ from urllib.parse import urlsplit
 
 PROJECT_HOOKS_EXPR = "$CLAUDE_PROJECT_DIR/.claude/hooks"
 COMMAND_ONLY_EVENTS = frozenset({"SessionStart", "Setup"})
-CLIENT_SCRIPT = "hook-daemon-client.py"
 TRADITIONAL_MODE = "traditional"
 LEAN_MODE = "lean"
 HOOK_MODES = (TRADITIONAL_MODE, LEAN_MODE)
@@ -394,45 +393,6 @@ def command_for(
     return f'if [ -f "{path}" ]; then {command}; fi'
 
 
-def _client_group(
-    hook: Mapping[str, Any],
-    client: Mapping[str, Any],
-    user_hooks_dir: str,
-    *,
-    argv_builder: Callable[..., list[str]],
-    command_builder: Callable[..., str],
-) -> dict[str, Any]:
-    group = build_group(
-        hook,
-        user_hooks_dir=user_hooks_dir,
-        argv_builder=argv_builder,
-        command_builder=command_builder,
-    )
-    own = group["hooks"][0]
-    if "args" not in own:
-        raise HooksManifestError(
-            f"{hook.get('name')}: a served row on {hook.get('event')} must be an exec-form user hook"
-        )
-    entry = dict(own)
-    entry["command"], *entry["args"] = argv_builder(
-        f"{user_hooks_dir}/_exec-guard.sh",
-        *([SHED_ON_HOLD_FLAG] if sheds_on_hold(hook) else []),
-        f"{user_hooks_dir}/{CLIENT_SCRIPT}",
-        "--row",
-        hook["name"],
-        "--state-dir",
-        client["state_dir"],
-        "--timeout",
-        f"{client['timeout']:g}",
-        "--budget",
-        f"{own.get('timeout', CLAUDE_CODE_DEFAULT_HOOK_TIMEOUT_S):g}",
-        "--",
-        own["command"],
-        *own["args"],
-    )
-    return {"matcher": group["matcher"], "hooks": [entry]}
-
-
 def build_group(
     hook: Mapping[str, Any],
     command: str | None = None,
@@ -442,14 +402,6 @@ def build_group(
     argv_builder: Callable[..., list[str]] = default_argv_builder,
     command_builder: Callable[..., str] = default_command_builder,
 ) -> dict[str, Any]:
-    if http is not None and "client" in http:
-        return _client_group(
-            hook,
-            http["client"],
-            user_hooks_dir,
-            argv_builder=argv_builder,
-            command_builder=command_builder,
-        )
     hook_type = "http" if http is not None else hook.get("type", "command")
     entry: dict[str, Any] = {"type": hook_type}
     if hook_type == "http":
